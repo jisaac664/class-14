@@ -29,7 +29,11 @@
 
             <div class="card-body">
                 <!-- formulario para agregar personas -->
-                 <form action="frmPeople" id="frmPeople">
+                 <form  id="frmPeople">
+
+                    <!-- ID de la persona para el momento de actualizar -->
+                    <input type="hidden" id="idPerson">
+
                     <div class="form-group my-3">
                         <label for="txtName">Nombre:</label>
                         <input type="text" id="txtName" class="form-control" required>
@@ -46,6 +50,7 @@
                     </div>
 
                     <button type="submit" id="btnGuardar" class="btn btn-primary">Guardar persona</button>
+                    <button type="button" id="btnCancelar" class="btn btn-secondary d-none">Cancelar</button>
                  </form>
             </div>
         </section>

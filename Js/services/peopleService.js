@@ -65,3 +65,46 @@ export async function deletePeople(id){
         throw error;
     }
 }
+
+export async function getPerson(id){
+    try{
+        //Llamado a la API
+        const repuesta = await fetch(`${API_URL}/${id}`);//GET por defecto
+ 
+        //Validamos si hubo error en la llamada a la API
+        if(!repuesta.ok){
+            throw new Error("Error al obtener a la persona");
+        }
+ 
+        const personas = await repuesta.json();//Convertimos a JSON
+        return personas;//Enviamos el JSON al controller
+    }
+    catch(error){
+        console.error("Error al cargar a la persona");
+        throw error;//Propagar la ecepcion al siguiente try-catch
+    }
+}
+
+export async function updatePerson(id, persona){
+    try{
+        const respuesta = await fetch(`${API_URL}/${id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(persona)
+        });
+
+        if(!respuesta.ok){
+            throw new Error("Error al actualizar a la persona " + respuesta.statusText);
+        }
+
+        const personaActualizada = await respuesta.json();
+        return personaActualizada; //Retornar la persona actualizada al controller
+        
+    }
+    catch (error){
+        console.error(error);
+    }
+}
+
